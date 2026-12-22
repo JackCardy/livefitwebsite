@@ -22,6 +22,10 @@ nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 nav .offer{background:var(--red);color:#fff;min-height:84px}
 [hidden]{display:none!important}
 nav span{font-size:15px;font-weight:400;margin-top:2px}
+#xmas{margin-top:12px;background:#fff;border-radius:12px;padding:20px 22px 14px}
+#xmas h2{margin:0 0 8px;font-size:17px;font-weight:600}
+#xmas dl{margin:0}#xmas div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:15px}
+#xmas dt{color:var(--soft)}#xmas dd{margin:0;font-weight:600}#xmas .shut dd{font-weight:400;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -35,6 +39,8 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
     <a href="https://livefitgymuk.com/classes?utm_source=instagram&utm_medium=bio&utm_campaign=classes#timetable">Class timetable</a>
     <a href="https://livefitgymuk.com/contact?utm_source=instagram&utm_medium=bio&utm_campaign=contact">Find us</a>
   </nav>
+  <!-- CHRISTMAS TIMES: filled in by the script below, hidden from 2 January -->
+  <section id="xmas" hidden><h2>Christmas opening times</h2><dl></dl></section>
 </main>
 <script>
 {
@@ -66,6 +72,17 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
     : now < todayHours[1] ? `Open now until ${clock(todayHours[1])}`
     : 'Closed now' + next();
   document.getElementById('status').textContent = text;
+  if (key(day(0)) >= '2026-12-22' && key(day(0)) <= '2027-01-01') {
+    const box = document.getElementById('xmas');
+    for (let d = new Date('2026-12-24T12:00:00Z'); key(d) <= '2027-01-01'; d = new Date(+d + 864e5)) {
+      const h = hours(d), line = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(',','');
+      dd.textContent = h ? `${clock(h[0])} to ${clock(h[1])}` : 'Closed';
+      if (!h) line.className = 'shut';
+      line.append(dt, dd); box.querySelector('dl').append(line);
+    }
+    box.hidden = false;
+  }
   const today = `${p.year}-${p.month}-${p.day}`, box = document.querySelector('.offer');
   box.hidden = today > '2026-12-31';           // last day of the offer
   if (today < '2026-12-26') {
