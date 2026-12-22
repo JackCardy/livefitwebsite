@@ -16,7 +16,7 @@
   const link = LINK || 'https://livefitgymuk.com/memberships';
 
   const css = `
-#lf-offer{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:6px 16px;flex-wrap:wrap;box-sizing:border-box;padding:13px 16px;background:#c4412f;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none}
+#lf-offer{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:2px 16px;flex-wrap:wrap;box-sizing:border-box;padding:11px 12px;background:#c4412f;color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1.35;text-align:center;text-decoration:none}
 #lf-offer b{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 #lf-offer:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .lf-card-offer{display:block;box-sizing:border-box;width:100%;margin:0 0 14px;padding:11px 12px;border-radius:8px;background:#c4412f;color:#fff;font-weight:700;font-size:16px;line-height:1.3;text-align:center;text-decoration:none}`;
@@ -49,7 +49,7 @@
   }
   function updateCore() {                      // the Core plan's Join button on the memberships page
     for (const a of document.querySelectorAll('a[href*="mindbodyonline.com"][href*="prodid=135"], a[data-lf-core]')) {
-      if (a.classList.contains('lf-card-offer')) continue;
+      if (a.classList.contains('lf-card-offer') || a.id === 'lf-offer') continue;
       a.dataset.lfCore = '1';
       if (a.href !== link) a.href = link;
       if (!a.previousElementSibling?.classList.contains('lf-card-offer'))
