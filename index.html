@@ -38,16 +38,33 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
 </main>
 <script>
 {
-  // Days when hours may differ: the page asks people to check instead of showing "Open now"
-  const holidays = ['2026-12-24','2026-12-25','2026-12-26','2026-12-28','2026-12-31','2027-01-01','2027-03-26','2027-03-29','2027-05-03','2027-05-31','2027-08-30','2027-12-24','2027-12-25','2027-12-26','2027-12-27','2027-12-28','2027-12-31'];
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-  const now = +p.hour + p.minute/60, weekend = d => d==='Sat'||d==='Sun';
-  const [open, close, until] = weekend(p.weekday) ? [8,15,'3pm'] : [6,21.5,'9:30pm'];
-  const tomorrowWeekend = p.weekday==='Fri'||p.weekday==='Sat';
-  const text = holidays.includes(`${p.year}-${p.month}-${p.day}`) ? 'Holiday hours today, call before you visit'
-    : now < open ? `Opens at ${open}am`
-    : now < close ? `Open now until ${until}`
-    : `Closed now, check back tomorrow from ${tomorrowWeekend?8:6}am`;
+  // Special hours: [opens, closes] on the 24-hour clock, or null for closed all day
+  const special = {
+    '2026-12-24':[8,15], '2026-12-25':null, '2026-12-26':null, '2026-12-27':[8,15], '2026-12-28':[8,15],
+    '2026-12-31':[8,15], '2027-01-01':null
+  };
+  // Days with hours still to confirm: the page asks people to call
+  const unsure = ['2027-03-26','2027-03-29','2027-05-03','2027-05-31','2027-08-30','2027-12-24','2027-12-25','2027-12-26','2027-12-27','2027-12-28','2027-12-31'];
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const now = +p.hour + p.minute/60;
+  const day = n => new Date(Date.UTC(+p.year, p.month-1, +p.day+n, 12));   // n days from today
+  const key = d => d.toISOString().slice(0,10);
+  const hours = d => key(d) in special ? special[key(d)] : [0,6].includes(d.getUTCDay()) ? [8,15] : [6,21.5];
+  const clock = h => { const m = Math.round(h%1*60); return (h>=13 ? Math.floor(h)-12 : Math.floor(h)) + (m ? ':'+String(m).padStart(2,'0') : '') + (h>=12 ? 'pm' : 'am'); };
+  const next = () => {
+    for (let n = 1; n < 8; n++) {
+      if (unsure.includes(key(day(n)))) return '';
+      const h = hours(day(n));
+      if (h) return `, back ${n===1 ? 'tomorrow' : day(n).toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})} from ${clock(h[0])}`;
+    }
+    return '';
+  };
+  const todayHours = hours(day(0));
+  const text = unsure.includes(key(day(0))) ? 'Holiday hours today, call before you visit'
+    : !todayHours ? 'Closed today' + next()
+    : now < todayHours[0] ? `Opens at ${clock(todayHours[0])}`
+    : now < todayHours[1] ? `Open now until ${clock(todayHours[1])}`
+    : 'Closed now' + next();
   document.getElementById('status').textContent = text;
   const today = `${p.year}-${p.month}-${p.day}`, box = document.querySelector('.offer');
   box.hidden = today > '2026-12-31';           // last day of the offer
