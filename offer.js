@@ -4,7 +4,7 @@
 (() => {
   const LINK  = '';                            // the Mindbody link for the deal
   const START = '2026-12-26T00:00:00Z';        // Boxing Day, UK time
-  const END   = '';                            // optional, e.g. '2027-02-01T00:00:00Z'
+  const END   = '2027-01-01T00:00:00Z';        // runs to the end of New Year's Eve, UK time
   const BANNER = 'Get your first month free on our Core membership';
   const CTA    = 'Claim offer';
   const CARD   = 'Get your first month free';

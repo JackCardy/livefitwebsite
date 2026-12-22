@@ -20,6 +20,7 @@ nav a{display:flex;flex-direction:column;align-items:center;justify-content:cent
 nav a:active{opacity:.75}
 nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 nav .offer{background:var(--red);color:#fff;min-height:84px}
+[hidden]{display:none!important}
 nav span{font-size:15px;font-weight:400;margin-top:2px}
 </style>
 </head>
@@ -28,8 +29,8 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
   <h1 aria-label="Live Fit">LIVE <b>FIT</b></h1>
   <p id="status">Lawford, Manningtree</p>
   <nav aria-label="Links">
-    <!-- LATEST OFFER: change the wording and link here. Until Boxing Day 2026 the script below shows the earlier offer. -->
-    <a class="offer" href="https://livefitgymuk.com/memberships?utm_source=instagram&utm_medium=bio&utm_campaign=offer">Latest offer<span id="offer">Get your first month free<br>on our Core membership</span></a>
+    <!-- LATEST OFFER: change the wording and link here. The script below shows it on the right dates and hides it when no offer is running. -->
+    <a class="offer" hidden href="https://livefitgymuk.com/memberships?utm_source=instagram&utm_medium=bio&utm_campaign=offer">Latest offer<span id="offer">Get your first month free<br>on our Core membership</span></a>
     <a href="https://livefitgymuk.com/memberships?utm_source=instagram&utm_medium=bio&utm_campaign=join">See memberships</a>
     <a href="https://livefitgymuk.com/classes?utm_source=instagram&utm_medium=bio&utm_campaign=classes#timetable">Class timetable</a>
     <a href="https://livefitgymuk.com/contact?utm_source=instagram&utm_medium=bio&utm_campaign=contact">Find us</a>
@@ -48,9 +49,11 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
     : now < close ? `Open now until ${until}`
     : `Closed now, check back tomorrow from ${tomorrowWeekend?8:6}am`;
   document.getElementById('status').textContent = text;
-  if (`${p.year}-${p.month}-${p.day}` < '2026-12-26') {
+  const today = `${p.year}-${p.month}-${p.day}`, box = document.querySelector('.offer');
+  box.hidden = today > '2026-12-31';           // last day of the offer
+  if (today < '2026-12-26') {
     document.getElementById('offer').innerHTML = 'Rest of the year free<br>on our Annual Saver membership';
-    document.querySelector('.offer').href = 'https://clients.mindbodyonline.com/classic/ws?studioid=703340&stype=40&prodid=134';
+    box.href = 'https://clients.mindbodyonline.com/classic/ws?studioid=703340&stype=40&prodid=134';
   }
 }
 </script>
