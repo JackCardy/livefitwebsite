@@ -1,8 +1,8 @@
 /* Live Fit website offer. Loaded on livefitgymuk.com through a Netlify snippet.
    To preview before it starts, add ?offer=preview to any page address.
-   Nothing shows to visitors until LINK is filled in and START has passed. */
+   It shows to visitors only between START and END. */
 (() => {
-  const LINK  = '';                            // the Mindbody link for the deal
+  const LINK  = 'https://go.mindbodyonline.com/book/app/pricing/bus_116KiCSwDRcQaRxk3C/cntr_116KiCSwDRcQaNMhxc?mbo_src=contracts-edit-page'; // the Mindbody link for the deal
   const START = '2026-12-26T00:00:00Z';        // Boxing Day, UK time
   const END   = '2027-01-01T00:00:00Z';        // runs to the end of New Year's Eve, UK time
   const BANNER = 'Get your first month free on our Core membership. Ends New Year’s Eve.';
