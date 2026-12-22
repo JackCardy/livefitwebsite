@@ -48,7 +48,10 @@ nav span{font-size:15px;font-weight:400;margin-top:2px}
     : now < close ? `Open now until ${until}`
     : `Closed now, check back tomorrow from ${tomorrowWeekend?8:6}am`;
   document.getElementById('status').textContent = text;
-  if (`${p.year}-${p.month}-${p.day}` < '2026-12-26') document.getElementById('offer').textContent = 'Rest of the year free';
+  if (`${p.year}-${p.month}-${p.day}` < '2026-12-26') {
+    document.getElementById('offer').innerHTML = 'Rest of the year free<br>on our Annual Saver membership';
+    document.querySelector('.offer').href = 'https://clients.mindbodyonline.com/classic/ws?studioid=703340&stype=40&prodid=134';
+  }
 }
 </script>
 </body>
